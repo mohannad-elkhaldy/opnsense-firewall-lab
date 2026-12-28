@@ -1,0 +1,19 @@
+Flood 1, allowed  2026-12-28T10:34:06-05:00
+What the victim counted:
+10:34:06 pings received this second: 487
+10:34:07 pings received this second: 680
+10:34:08 pings received this second: 701
+10:34:09 pings received this second: 575
+10:34:10 pings received this second: 563
+10:34:11 pings received this second: 508
+10:34:12 pings received this second: 623
+10:34:13 pings received this second: 513
+10:34:14 pings received this second: 573
+10:34:15 pings received this second: 587
+10:34:16 pings received this second: 3
+
+Flood 2, block rule on top  2026-12-28T10:35:08-05:00
+What the attacker saw:
+--- 192.168.1.147 hping statistic ---
+5667 packets transmitted, 0 packets received, 100% packet loss
+The victim counted 0 pings in every second from 10:35:00 to 10:35:24.

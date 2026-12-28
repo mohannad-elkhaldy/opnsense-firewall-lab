@@ -1,0 +1,7 @@
+Before the rule  2026-12-28T10:29:30-05:00
+(UNKNOWN) [10.0.50.6] 4444 (?) open
+exit 0
+After the rule  2026-12-28T10:30:06-05:00
+(UNKNOWN) [10.0.50.6] 4444 (?) : Connection timed out
+exit 1
+web still works: 200

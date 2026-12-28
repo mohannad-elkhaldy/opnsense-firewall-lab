@@ -1,0 +1,18 @@
+Run: 1-default   2026-12-28T10:18:38-05:00
+Starting Nmap 7.99 ( https://nmap.org ) at 2026-12-28 10:18 -0500
+Nmap scan report for 10.0.50.5
+Host is up, received arp-response (0.00051s latency).
+
+PORT     STATE    SERVICE       REASON
+22/tcp   filtered ssh           no-response
+23/tcp   filtered telnet        no-response
+80/tcp   filtered http          no-response
+443/tcp  filtered https         no-response
+3389/tcp filtered ms-wbt-server no-response
+8080/tcp filtered http-proxy    no-response
+
+Nmap done: 1 IP address (1 host up) scanned in 1.86 seconds
+
+Web page on port 8080:
+curl: (28) Connection timed out after 5001 milliseconds
+HTTP 000

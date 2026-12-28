@@ -30,7 +30,7 @@ Start `lab-opnsense` and touch nothing. It sets itself up: the first network car
 1. Start `lab-victim` and open `https://192.168.1.1`. The certificate warning is normal here. Sign in with the default login from the OPNsense guide and **set a new password**.
 2. In **Interfaces > [WAN]**, untick **Block private networks**. In this lab the "internet" side uses private addresses, so leaving it on would hide what your own rules do. On a real firewall, keep it on.
 3. In **Firewall > Settings > Advanced**, tick **Disable reply-to**. Kali sits on the same network as the WAN side. Without this, OPNsense sends the answers to the gateway and not to Kali, and an open port looks closed.
-4. Start a small web page on the victim: `sudo python3 -m http.server 80`
+4. Start a small web page on the victim, in an empty folder: `python3 -m http.server 80`
 
 ## 4. The experiments
 
@@ -41,8 +41,8 @@ Run each scan on Kali: `./scan-from-kali.sh <WAN address> <name>`
 | 1 | Nothing | `1-default` | Every port `filtered`: the firewall drops everything by default |
 | 2 | **Firewall > NAT > Destination NAT**: WAN TCP 8080 to the victim, port 80, firewall rule **Manual**. Then **Firewall > Rules**: on WAN, pass TCP to the victim, port 80 | `2-forward` | 8080 `open`, web page `HTTP 200` |
 | 3 | **Firewall > Rules**: on WAN, block from the Kali address, placed **above** the pass rule, logging on | `3-block-attacker` | 8080 `filtered` again |
-| 4 | Move the block rule **below** the pass rule | `4-wrong-order` | 8080 `open`: the first rule that matches wins |
-| 5 | **Firewall > Rules**: on LAN, at the top, block TCP 4444 to any, logging on | none | On the victim, `nc -vz -w 3 <Kali address> 4444` fails while `nc -lvnp 4444` waits on Kali |
+| 4 | Move the block rule **below** the pass rule (a new rule starts there, so you can run this one before 3) | `4-wrong-order` | 8080 `open`: the first rule that matches wins |
+| 5 | **Firewall > Rules**: on LAN, at the top, block TCP 4444 to any, logging on | none | On the victim, `nc -nvz -w 3 <Kali address> 4444` works before the rule and fails after it, while `nc -lvnp 4444` waits on Kali |
 
 Do not pick **Pass** for the firewall rule in experiment 2. Traffic would then skip your own rules, and the block in experiment 3 would do nothing.
 
@@ -54,7 +54,7 @@ This shows an attack that works, then stops when you add a rule.
 2. On Kali: `sudo ip route add 192.168.1.0/24 via <WAN address>`, then check that `ping -c 3 <victim address>` works.
 3. On the victim, start Wireshark. On Kali, run for 10 seconds: `sudo timeout 10 hping3 -1 -i u1000 <victim address>`. That is about 1,000 pings a second, enough to see clearly without freezing your PC.
 4. Add a **block** rule for Kali at the top of the WAN rules, with logging on. Clear **Firewall > Diagnostics > States** and run the flood again. Wireshark on the victim should stay quiet, and the firewall log should fill up.
-5. In Wireshark, export the packets as CSV and open them in the [network tool](https://slumpy-grumpy.github.io/network-traffic-triage/). It should report high ICMP activity.
+5. Optional: in Wireshark, export the packets as CSV and open them in the [network tool](https://slumpy-grumpy.github.io/network-traffic-triage/). It should report high ICMP activity.
 
 The video puts Kali on your home network. This lab uses a separate network inside VirtualBox, so the flood never reaches your router or your family's devices.
 
@@ -75,6 +75,6 @@ Put the scan files and screenshots of the rules and logs in [`results/`](results
 
 ## Status
 
-The firewall machine is built and starts correctly, see [`results/`](results/). The experiments are not run yet.
+Built and tested. All five experiments and the flood gave the expected result, see [`results/`](results/).
 
 Built as a learning project. The idea comes from [a video by The Social Dork](https://www.youtube.com/watch?v=nuYT-fZgAVk).

@@ -5,7 +5,7 @@ set -euo pipefail
 
 target=${1:-} label=${2:-}
 if [[ -z $target || ! $label =~ ^[A-Za-z0-9_-]+$ ]]; then
-    echo "Usage: $0 <pfSense WAN address> <short name for this run>" >&2
+    echo "Usage: $0 <firewall WAN address> <short name for this run>" >&2
     exit 2
 fi
 if [[ ! $target =~ ^10\.0\.50\.[0-9]{1,3}$ ]]; then

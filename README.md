@@ -74,4 +74,4 @@ Put the scan files and screenshots of the rules and logs in [`results/`](results
 
 Ready to run, results to come. The setup files were checked piece by piece, but have not yet been run from start to finish on real machines.
 
-Built as a learning project with an AI coding assistant. The idea comes from [a video by The Social Dork](https://www.youtube.com/watch?v=nuYT-fZgAVk).
+Built as a learning project. The idea comes from [a video by The Social Dork](https://www.youtube.com/watch?v=nuYT-fZgAVk).

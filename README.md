@@ -54,7 +54,7 @@ This shows an attack that works, then stops when you add a rule.
 2. On Kali: `sudo ip route add 192.168.1.0/24 via <WAN address>`, then check that `ping -c 3 <victim address>` works.
 3. On the victim, start Wireshark. On Kali, run for 10 seconds: `sudo timeout 10 hping3 -1 -i u1000 <victim address>`. That is about 1,000 pings a second, enough to see clearly without freezing your PC.
 4. Add a **block** rule for Kali at the top of the WAN rules, with logging on. Clear **Firewall > Diagnostics > States** and run the flood again. Wireshark on the victim should stay quiet, and the firewall log should fill up.
-5. Optional: in Wireshark, export the packets as CSV and open them in the [network tool](https://slumpy-grumpy.github.io/network-traffic-triage/). It should report high ICMP activity.
+5. Optional: in Wireshark, export the packets as CSV and open them in the [network tool](https://mohannad-elkhaldy.github.io/network-traffic-triage/). It should report high ICMP activity.
 
 The video puts Kali on your home network. This lab uses a separate network inside VirtualBox, so the flood never reaches your router or your family's devices.
 
